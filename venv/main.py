@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel, EmailStr
 import logging
 
@@ -55,3 +55,12 @@ def analyze_email(email: EmailAnalysis):
         "risk_level": risk,
         "reasons": reasons
     }
+
+
+    from fastapi import Header
+
+@app.get("/secure")
+def secure(api_key: str = Header(None)):
+    if api_key != "12345":
+        raise HTTPException(status_code=401, detail="No autorizado")
+    return {"message": "Acceso permitido"}
